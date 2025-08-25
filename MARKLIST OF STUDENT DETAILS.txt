@@ -1,0 +1,70 @@
+\\1. Create a table “MARKLIST_YOUR ENO_ASS” and enter all the data of the fields “ROLLNO, STUDENTNAME,TAMIL,ENGLISH,MATHS,SCIENCE,SOCIAL”.
+use student
+createtable marklist(ROLL_NO intprimarykey,STUDENT_NAME
+varchar(40),TAMIL int,ENGLISH int,MATHS int,SCIENCE int,SOCIAL
+int)
+insertinto marklist values(1001,'Siva',78,78,100,89,70)
+insertinto marklist values(1002,'Sathish',56,67,23,56,64)
+insertinto marklist values(1003,'Praveen',67,56,68,40,97)
+insertinto marklist values(1004,'Latha',78,67,45,65,98)
+insertinto marklist values(1005,'Latha',89,90,56,90,78)
+insertinto marklist values(1006,'Kavitha',78,23,67,89,38)
+insertinto marklist values(1007,'Lalitha',34,32,78,78,99)
+insertinto marklist values(1008,'Haritha',45,45,89,67,92)
+insertinto marklist values(1009,'Jeevitha',78,89,90,89,76)
+insertinto marklist values(1010,'Nevetha',67,78,56,45,48)
+insertinto marklist values(1011,'Raja',45,95,85,55,45)
+insertinto marklist values(1012,'Arun',88,95,68,75,85)
+insertinto marklist values(1013,'Aruna',65,75,85,67,71)
+insertinto marklist values(1014,'Balaji',45,52,47,68,54)
+insertinto marklist values(1015,'Baskar',85,78,78,45,65)
+select*from marklist
+droptable marklist
+
+
+\\2.Create UPDATE Query to update the Datas of the fields “TOTAL,AVERAGE, RESULT, GRADE, RANK” as shown in the table.
+----inserting new column
+altertable marklist add TOTAL int
+altertable marklist add AVERAGE float
+altertable marklist add RESULT varchar(15)
+altertable marklist add GRADE varchar(20)
+altertable marklist add RANK varchar(25)
+----total
+update marklist set TOTAL=(tamil+english+maths+science+social)
+---average
+update marklist set AVERAGE=(total/5)
+----result
+update marklist set RESULT='PASS'where(tamil>=40 and
+english>=40 and maths>=40and science>=40 and social>=40)
+update marklist set RESULT='FAIL'where(tamil<=40 or
+english<=40 or maths<=40 or science<=40 or social<=40)
+-----grade
+update marklist set GRADE='A'where TOTAL>=400
+update marklist set GRADE='B'where TOTAL>=300 and TOTAL<=400
+update marklist set GRADE='C'where TOTAL>=200 and TOTAL<=300
+update marklist set GRADE='FAIL'where RESULT='FAIL'
+----RANK
+select
+ROLL_NO,STUDENT_NAME,TAMIL,ENGLISH,MATHS,SCIENCE,SOCIAL,TOTAL,
+AVERAGE,GRADE,rank()over(orderby total desc)'RANK'from
+marklist
+
+\\3. Create a Simple Query to display all fields of the ROW where “Rollno=1002”.
+select*from marklist where ROLL_NO=1002
+
+\\4. Create a Simple Query to display the all fields of ROW where “Total>400”
+select*from marklist where TOTAL>400
+
+\\5. Create VIEW to display the fields Rollno, Studentname, Total, Result whereRESULT=”PASS”.
+createview viewmarks asselect
+ROLL_NO,STUDENT_NAME,TOTAL,RESULT from marklist where
+RESULT='PASS'
+select*from viewmarks
+dropview viewmarks
+
+\\6. Create Update Query to update text as “Re-appear” where Result=”FAIL”update mark1_27146_ass2 set Result='Re-appear' where Result='FAIL'.
+update marklist set RESULT='RE-APPEAR'where RESULT='FAIL'
+
+
+
+
